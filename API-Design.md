@@ -1,0 +1,20 @@
+Reservation
+
+Reservation Status
+New - The reservation is created, but the Hotel didn't approve yet
+Approved - The reservation is approved by the Hotel
+Cancelled - The reservation is cancelled
+Number of persons - Value shouldn't be more than the capacity of the room
+Services
+Welness
+Masszázs
+Szobaszerviz
+Minibár
+The following functions API's are needed for the Reservation handling.
+
+Create reservation - creates a new reservation with 'New' status
+Modify reservation status - modify the reservation status to the desired state
+Add/Remove services to the reservation
+Increase/decrease person number (Change the number of people in the reservation only)
+Get reservation details
+Get total price of reservation
