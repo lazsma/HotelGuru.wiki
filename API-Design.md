@@ -1,4 +1,6 @@
-Reservation
+# Reservation
+
+## Data table elements
 
 Reservation Status
 * New - The reservation is created, but the Hotel didn't approve yet
@@ -6,11 +8,15 @@ Reservation Status
 * Cancelled - The reservation is cancelled
 
 Number of persons - Value shouldn't be more than the capacity of the room
+
 Services
-Welness
-Masszázs
-Szobaszerviz
-Minibár
+* Welness
+* Masszázs
+* Szobaszerviz
+* Minibár
+
+## API Functions
+
 The following functions API's are needed for the Reservation handling.
 
 Create reservation - creates a new reservation with 'New' status
