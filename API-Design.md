@@ -1,9 +1,9 @@
 Reservation
 
 Reservation Status
-New - The reservation is created, but the Hotel didn't approve yet
-Approved - The reservation is approved by the Hotel
-Cancelled - The reservation is cancelled
+* New - The reservation is created, but the Hotel didn't approve yet
+* Approved - The reservation is approved by the Hotel
+* Cancelled - The reservation is cancelled
 Number of persons - Value shouldn't be more than the capacity of the room
 Services
 Welness
