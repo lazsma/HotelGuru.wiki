@@ -69,3 +69,39 @@ Szobatípusok kezelése enumként
 ## Metódusok:
 * update_details(price, location, room_type): A szoba alapvető adatainak frissítése.
 * set_status(is_available, status, note): A szoba elérhetőségének és állapotának módosítása (pl. kiadható-e, mi a státusza és a megjegyzés).
+
+# Users and Roles
+
+## User
+	### service:
+ 		registration(request) - Új user hozzáadás DB-hez
+ 		login(request)
+ 		add_address(request)
+ 		list_user_roles(uid) - milyen szerepe/engedélye van a usernek
+		list_all_roles - összes szerep/engedély kilistázása
+ 		get_hotel(uid) - hotel mező visszaadása(hol dolgozik)
+ 		list_reservations(uid) - foglalások kilistázása(saját)
+ 		get_reservation(re_id,uid) - egy foglalás részletezése(saját)
+ 		get_room_extras : összes extra listázása adott szobához(név,ár)
+ 		token_generate(user : User)//authentikálás, login időtartam
+					
+	### schemas:
+ 		RoleSchema
+ 		AddressSchema
+ 		UserRequestSchema
+ 		UserLoginSchema
+
+## Receptionist:
+	### service:
+		check_in(request)
+		check_out(request)
+		search_user(uid)
+		get_room_status(rid)
+		foglalás_elfogadása/visszautasítása(re_id)
+		list_reservations - foglalások kilistázása
+		get_reservation(re_id) - egy foglalás részletezése
+			
+## Administrator:
+	### service:
+		change_room_extra(rid)
+		change_room_status(rid)
