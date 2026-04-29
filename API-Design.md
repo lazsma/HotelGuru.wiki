@@ -28,14 +28,18 @@ The following functions API's are needed for the Reservation handling.
 
 # Hotel
 
-## Mezők: * id (Integer, Primary Key)
+## Mezők: 
+A következő mezők szükségesek az adatbázis modellhez.
+* id (Integer, Primary Key)
 * name (String: 100)
 * address_id (Integer, Foreign Key)
 ## Kapcsolatok:
+A tábla kapcsolatai
 * 1:1 -> Address (Címadatok)
 * 1:N -> User (A hotelben dolgozó felhasználók/személyzet)
 * 1:N -> Room (A hotelhez tartozó szobák)
 ## Metódusok:
+API metódusok
 get_available_rooms(hotel_id, start_date, end_date): Visszaadja a hotel adott időszakban szabad szobáinak listáját.
 get_all_rooms(hotel_id): Lekérdezi a hotelhez tartozó összes szobát.
 list_all_hotels(): Összes hotel listázása
