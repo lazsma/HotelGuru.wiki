@@ -19,9 +19,23 @@ Services
 
 The following functions API's are needed for the Reservation handling.
 
-Create reservation - creates a new reservation with 'New' status
-Modify reservation status - modify the reservation status to the desired state
-Add/Remove services to the reservation
-Increase/decrease person number (Change the number of people in the reservation only)
-Get reservation details
-Get total price of reservation
+* Create reservation - creates a new reservation with 'New' status
+* Modify reservation status - modify the reservation status to the desired state
+* Add/Remove services to the reservation
+* Increase/decrease person number (Change the number of people in the reservation only)
+* Get reservation details
+* Get total price of reservation
+
+# Hotel
+
+## Mezők: * id (Integer, Primary Key)
+* name (String: 100)
+* address_id (Integer, Foreign Key)
+## Kapcsolatok:
+* 1:1 -> Address (Címadatok)
+* 1:N -> User (A hotelben dolgozó felhasználók/személyzet)
+* 1:N -> Room (A hotelhez tartozó szobák)
+## Metódusok:
+get_available_rooms(hotel_id, start_date, end_date): Visszaadja a hotel adott időszakban szabad szobáinak listáját.
+get_all_rooms(hotel_id): Lekérdezi a hotelhez tartozó összes szobát.
+list_all_hotels(): Összes hotel listázása
