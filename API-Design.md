@@ -43,3 +43,25 @@ API metódusok
 get_available_rooms(hotel_id, start_date, end_date): Visszaadja a hotel adott időszakban szabad szobáinak listáját.
 get_all_rooms(hotel_id): Lekérdezi a hotelhez tartozó összes szobát.
 list_all_hotels(): Összes hotel listázása
+
+# Room
+
+## Mezők: 
+* id (Integer, Primary Key)
+* is_available (Boolean, default: True) - Kiadható-e?
+* status (String: 50, nullable) - Állapot
+* note (Text, nullable) - Megjegyzés
+* location (String: 100, nullable) - Helye (pl. 1. emelet)
+* room_number (String: 10, unique) - Szobaszám
+* price (Float) - Ár
+* room_type (String: 50) - Típus
+* hotel_id (Integer, Foreign Key)
+
+## Kapcsolatok:
+
+* N:1 -> Hotel (Melyik hotelhez tartozik a szoba)
+
+## Metódusok:
+* update_details(price, location, room_type): A szoba alapvető adatainak frissítése.
+* set_status(is_available, status, note): A szoba elérhetőségének és állapotának módosítása (pl. kiadható-e, mi a státusza és a megjegyzés).
+* calculate_price(nights): Kiszámolja a szállásdíjat az éjszakák száma és a szoba alapára alapján.
