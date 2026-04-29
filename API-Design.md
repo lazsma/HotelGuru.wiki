@@ -24,7 +24,7 @@ The following functions API's are needed for the Reservation handling.
 * Add/Remove services to the reservation
 * Increase/decrease person number (Change the number of people in the reservation only)
 * Get reservation details
-* Get total price of reservation
+* calculate_price(nights): Kiszámolja a szállásdíjat az éjszakák száma és a szoba alapára alapján.
 
 # Hotel
 
@@ -46,6 +46,11 @@ list_all_hotels(): Összes hotel listázása
 
 # Room
 
+Szobatípusok kezelése enumként
+* Egyágyas
+* Kétágyas
+* Duplaágyas
+
 ## Mezők: 
 * id (Integer, Primary Key)
 * is_available (Boolean, default: True) - Kiadható-e?
@@ -64,4 +69,3 @@ list_all_hotels(): Összes hotel listázása
 ## Metódusok:
 * update_details(price, location, room_type): A szoba alapvető adatainak frissítése.
 * set_status(is_available, status, note): A szoba elérhetőségének és állapotának módosítása (pl. kiadható-e, mi a státusza és a megjegyzés).
-* calculate_price(nights): Kiszámolja a szállásdíjat az éjszakák száma és a szoba alapára alapján.
