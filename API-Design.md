@@ -1,107 +1,153 @@
-# Reservation
+# 🏨 Reservation System API Design
 
-## Data table elements
+## 📌 Reservation
 
-Reservation Status
-* New - The reservation is created, but the Hotel didn't approve yet
-* Approved - The reservation is approved by the Hotel
-* Cancelled - The reservation is cancelled
+### Status
+- **New** – The reservation is created, but not yet approved by the hotel  
+- **Approved** – The reservation is approved  
+- **Cancelled** – The reservation is cancelled  
 
-Number of persons - Value shouldn't be more than the capacity of the room
+### Constraints
+- **Number of persons** must not exceed the room capacity
 
-Services
-* Welness
-* Masszázs
-* Szobaszerviz
-* Minibár
+### Available Services
+- Wellness  
+- Masszázs  
+- Szobaszerviz  
+- Minibár  
 
-## API Functions
+### API Functions
+- **Create reservation**  
+  → Creates a new reservation with `New` status  
 
-The following functions API's are needed for the Reservation handling.
+- **Modify reservation status**  
+  → Updates the reservation status  
 
-* Create reservation - creates a new reservation with 'New' status
-* Modify reservation status - modify the reservation status to the desired state
-* Add/Remove services to the reservation
-* Increase/decrease person number (Change the number of people in the reservation only)
-* Get reservation details
-* calculate_price(nights): Kiszámolja a szállásdíjat az éjszakák száma és a szoba alapára alapján.
+- **Manage services**  
+  → Add / Remove services from a reservation  
 
-# Hotel
+- **Update person count**  
+  → Increase / decrease number of people  
 
-## Mezők: 
-A következő mezők szükségesek az adatbázis modellhez.
-* id (Integer, Primary Key)
-* name (String: 100)
-* address_id (Integer, Foreign Key)
-## Kapcsolatok:
-A tábla kapcsolatai
-* 1:1 -> Address (Címadatok)
-* 1:N -> User (A hotelben dolgozó felhasználók/személyzet)
-* 1:N -> Room (A hotelhez tartozó szobák)
-## Metódusok:
-API metódusok
-get_available_rooms(hotel_id, start_date, end_date): Visszaadja a hotel adott időszakban szabad szobáinak listáját.
-get_all_rooms(hotel_id): Lekérdezi a hotelhez tartozó összes szobát.
-list_all_hotels(): Összes hotel listázása
+- **Get reservation details**  
 
-# Room
+- **calculate_price(nights)**  
+  → Calculates total price based on nights and room base price  
 
-Szobatípusok kezelése enumként
-* Egyágyas
-* Kétágyas
-* Duplaágyas
+---
 
-## Mezők: 
-* id (Integer, Primary Key)
-* is_available (Boolean, default: True) - Kiadható-e?
-* status (String: 50, nullable) - Állapot
-* note (Text, nullable) - Megjegyzés
-* location (String: 100, nullable) - Helye (pl. 1. emelet)
-* room_number (String: 10, unique) - Szobaszám
-* price (Float) - Ár
-* room_type (String: 50) - Típus
-* hotel_id (Integer, Foreign Key)
+## 🏨 Hotel
 
-## Kapcsolatok:
+### Fields
+- `id` *(Integer, Primary Key)*  
+- `name` *(String, max 100)*  
+- `address_id` *(Integer, Foreign Key)*  
 
-* N:1 -> Hotel (Melyik hotelhez tartozik a szoba)
+### Relationships
+- **1:1** → Address  
+- **1:N** → Users (staff)  
+- **1:N** → Rooms  
 
-## Metódusok:
-* update_details(price, location, room_type): A szoba alapvető adatainak frissítése.
-* set_status(is_available, status, note): A szoba elérhetőségének és állapotának módosítása (pl. kiadható-e, mi a státusza és a megjegyzés).
+### API Methods
+- **get_available_rooms(hotel_id, start_date, end_date)**  
+  → Returns available rooms in given period  
 
-# Users and Roles
+- **get_all_rooms(hotel_id)**  
+  → Returns all rooms of a hotel  
 
-## User
-	### service:
- 		registration(request) - Új user hozzáadás DB-hez
- 		login(request)
- 		add_address(request)
- 		list_user_roles(uid) - milyen szerepe/engedélye van a usernek
-		list_all_roles - összes szerep/engedély kilistázása
- 		get_hotel(uid) - hotel mező visszaadása(hol dolgozik)
- 		list_reservations(uid) - foglalások kilistázása(saját)
- 		get_reservation(re_id,uid) - egy foglalás részletezése(saját)
- 		get_room_extras : összes extra listázása adott szobához(név,ár)
- 		token_generate(user : User)//authentikálás, login időtartam
-					
-	### schemas:
- 		RoleSchema
- 		AddressSchema
- 		UserRequestSchema
- 		UserLoginSchema
+- **list_all_hotels()**  
+  → Lists all hotels  
 
-## Receptionist:
-	### service:
-		check_in(request)
-		check_out(request)
-		search_user(uid)
-		get_room_status(rid)
-		foglalás_elfogadása/visszautasítása(re_id)
-		list_reservations - foglalások kilistázása
-		get_reservation(re_id) - egy foglalás részletezése
-			
-## Administrator:
-	### service:
-		change_room_extra(rid)
-		change_room_status(rid)
+---
+
+## 🛏️ Room
+
+### Room Types (Enum)
+- Egyágyas  
+- Kétágyas  
+- Duplaágyas  
+
+### Fields
+- `id` *(Integer, Primary Key)*  
+- `is_available` *(Boolean, default: true)*  
+- `status` *(String, max 50, nullable)*  
+- `note` *(Text, nullable)*  
+- `location` *(String, max 100, nullable)*  
+- `room_number` *(String, max 10, unique)*  
+- `price` *(Float)*  
+- `room_type` *(String, max 50)*  
+- `hotel_id` *(Integer, Foreign Key)*  
+
+### Relationships
+- **N:1** → Hotel  
+
+### API Methods
+- **update_details(price, location, room_type)**  
+  → Updates basic room properties  
+
+- **set_status(is_available, status, note)**  
+  → Updates availability, status and notes  
+
+---
+
+## 👤 Users and Roles
+
+### 👤 User
+
+#### Services
+- **registration(request)**  
+  → Create new user  
+
+- **login(request)**  
+
+- **add_address(request)**  
+
+- **list_user_roles(uid)**  
+  → Returns user roles  
+
+- **list_all_roles()**  
+  → Lists all roles  
+
+- **get_hotel(uid)**  
+  → Returns associated hotel  
+
+- **list_reservations(uid)**  
+  → Lists user reservations  
+
+- **get_reservation(re_id, uid)**  
+  → Reservation details (own)  
+
+- **get_room_extras()**  
+  → Lists room extras (name, price)  
+
+- **token_generate(user)**  
+  → Authentication token generation  
+
+#### Schemas
+- `RoleSchema`  
+- `AddressSchema`  
+- `UserRequestSchema`  
+- `UserLoginSchema`  
+
+---
+
+### 🛎️ Receptionist
+
+#### Services
+- **check_in(request)**  
+- **check_out(request)**  
+- **search_user(uid)**  
+- **get_room_status(rid)**  
+- **handle_reservation(re_id)**  
+  → Accept / Reject reservation  
+
+- **list_reservations()**  
+- **get_reservation(re_id)**  
+
+---
+
+### ⚙️ Administrator
+
+#### Services
+- **change_room_extra(rid)**  
+- **change_room_status(rid)**  
